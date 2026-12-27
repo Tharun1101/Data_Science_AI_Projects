@@ -1,93 +1,67 @@
-# Credit Card Fraud Detection using Machine Learning
+# Credit Card Fraud Detection on heavily imbalanced data
 
-## 📌 Overview
+A team project of four comparing classifiers and resampling methods for spotting fraudulent card transactions.
 
-This project focuses on **detecting fraudulent credit card transactions** using machine learning techniques. With the increasing prevalence of online and card-based payments, identifying fraudulent activity is critical for both **financial institutions** and their **customers**.
+## Problem
 
-We utilize a real-world dataset made available through a research collaboration between **Worldline** and the **Machine Learning Group**, featuring transactions by European cardholders.
+Of 284,807 transactions, only 492 (0.172%) are fraud. A model that calls everything genuine is over 99.8% accurate and catches nothing, so accuracy is not a useful measure here.
 
----
+## Architecture
 
-## 🧠 Problem Statement
+```mermaid
+flowchart TD
+    A[creditcard.csv<br/>284,807 rows] --> B[EDA]
+    B --> C[Drop raw time,<br/>keep hour of day]
+    C --> D[Stratified 5-fold split]
+    D --> E[Training part]
+    D --> T[Held-out part<br/>56,961 rows]
+    E --> F[Resampling<br/>random, SMOTE, ADASYN]
+    F --> G[Model comparison<br/>logistic regression, KNN, trees,<br/>random forest, XGBoost]
+    G --> H[XGBoost on randomly<br/>oversampled data]
+    H --> I[ROC-AUC on held-out part]
+    T --> I
+```
 
-The goal is to build a machine learning model that can **accurately identify fraudulent transactions**. Out of **284,807** total transactions in the dataset, only **492 are fraudulent**, making this a highly **imbalanced classification problem**.
+The notebook also tries no resampling and random undersampling.
 
----
+## Result
 
-## 💼 Business Context
+The final XGBoost model reached **0.98 ROC-AUC** on a held-out set of 56,961 transactions.
 
-Banking fraud is a serious concern causing **financial losses**, **trust issues**, and **reputation damage**. With fraud losses projected to reach \$30 billion by 2020 (Nilson Report), banks must proactively detect and prevent unauthorized transactions.
+## Setup
 
-Machine learning can **automate detection**, reduce **manual reviews**, and minimize **false positives** that inconvenience legitimate customers.
+These steps come from reading the code and have not been re-run.
 
----
+1. Download `creditcard.csv` from [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
+2. Put it in the same folder as the notebook.
+3. Install the libraries:
 
-## 🔍 Data Description
+```bash
+pip install numpy pandas matplotlib seaborn scipy scikit-learn imbalanced-learn xgboost scikit-optimize notebook
+```
 
-* **Total Transactions:** 284,807
-* **Fraudulent Transactions:** 492 (0.172%)
-* **Features:**
+4. Run `Credit_Card_Fraud_Detection_Capstone_SaiTharun.ipynb` from top to bottom. Some model searches are slow. Package versions are not pinned, and newer releases may need code changes.
 
-  * `Time`: Seconds since the first transaction
-  * `Amount`: Transaction value
-  * `V1` to `V28`: Principal components from PCA to ensure confidentiality
-  * `Class`: Target variable (1 = Fraud, 0 = Not Fraud)
+## Demo
 
----
+TODO: screenshot of the class imbalance chart.
 
-## 📈 Project Pipeline
+TODO: screenshot of the final ROC curve and confusion matrix.
 
-1. **Data Understanding**
-   Load and inspect the structure of the dataset.
+## What I learned / limitations
 
-2. **Exploratory Data Analysis (EDA)**
-   Analyze feature distributions and detect skewness. No Z-scaling needed due to PCA.
+**Limitations**
 
-3. **Train/Test Split**
-   Use **k-fold cross-validation** with a balanced representation of the minority class.
+- The tuning score of 0.9999 is inflated: data was oversampled before cross-validation, so copies of the same fraud cases sat in both training and validation folds. Resampling belongs inside each fold, for example with an `imblearn` pipeline.
+- The same held-out fold was used to compare methods and to report the result, so 0.98 is likely somewhat optimistic. There is no untouched test set.
+- Precision and recall are not printed for the final tuned model. ROC-AUC alone can look strong when fraud is this rare, and PR-AUC was not calculated.
+- The data covers two days in 2013 and the split is not by time, so this does not show how the model would do on later fraud.
+- Features are anonymised (V1 to V28), which limits any explanation of why a transaction was flagged.
 
-4. **Model Building & Hyperparameter Tuning**
-   Train multiple machine learning models (e.g., Logistic Regression, Random Forest, XGBoost). Apply sampling techniques like **SMOTE** or **undersampling** to handle imbalance.
+**My part in the team**
 
-5. **Model Evaluation**
-   Evaluate using metrics such as:
+TODO: the parts you did yourself.
 
-   * **Precision**
-   * **Recall**
-   * **F1-Score**
-   * **ROC-AUC**
-     Focus is on **maximizing detection of fraud** (Recall) without too many false positives.
+**What I learned**
 
----
-
-## 🛠 Technologies Used
-
-* Python
-* Pandas, NumPy
-* Scikit-learn
-* Matplotlib, Seaborn
-* Imbalanced-learn (for sampling techniques)
-
----
-
-## 📁 Dataset Source
-
-The dataset can be downloaded from [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
-
----
-
-## ⚠️ Note
-
-Due to class imbalance, traditional accuracy is **not a good performance indicator**. The focus is on catching as many fraudulent transactions as possible while minimizing false alarms.
-
----
-
-## 📌 Conclusion
-
-This project provides a machine learning-based solution to detect fraudulent credit card transactions. By applying proper handling of imbalanced data and using effective evaluation metrics, banks can deploy better fraud prevention mechanisms and ensure customer trust.
-
----
-
-## Team
-
-This was a team project of four.
+TODO: two or three points in your own words that you can explain in an interview.
