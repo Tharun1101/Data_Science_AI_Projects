@@ -33,8 +33,11 @@ The sales team contacts these leads through calls and emails, but only about 30%
 
 ## Uploaded Files
 
-* Lead_Scoring_case_study_Tharun_Mujtaba_Yasasvi.ipynb : The python file showing coding and data analysis
-* Assignment Subjective Questions Tharun_mujtaba_yasasvi.pdf : Answers to a few theoratical questions
-* LEAD SCORING CASE STUDY Tharun_mujtaba_yasasvi.pdf : Final Presentation of the process.
-* Summary Tharun_mujtaba_yasasvi.pdf : Summary on what's done in the entire python file
+* Lead_Scoring_case_study_Tharun.ipynb : Code and data analysis
+* Assignment Subjective Questions Tharun.pdf : Answers to a few theoretical questions
+* LEAD SCORING CASE STUDY Tharun.pdf : Final presentation of the process
+* Summary Tharun.pdf : Summary of what is done in the notebook
 
+## Team
+
+This was a team project of three.
