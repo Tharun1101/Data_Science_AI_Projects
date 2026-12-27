@@ -86,3 +86,8 @@ Due to class imbalance, traditional accuracy is **not a good performance indicat
 
 This project provides a machine learning-based solution to detect fraudulent credit card transactions. By applying proper handling of imbalanced data and using effective evaluation metrics, banks can deploy better fraud prevention mechanisms and ensure customer trust.
 
+---
+
+## Team
+
+This was a team project of four.
