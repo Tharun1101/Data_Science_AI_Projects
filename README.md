@@ -10,12 +10,12 @@ I’ll continue to update this repo with new projects as I explore more real-wor
 
 | Project Name                               | Description                                                                                        |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| **Capstone - Credit Card Fraud Detection** | A machine learning model to detect fraudulent credit card transactions using PCA-transformed data. |
-| **Credit-card-EDA-Case\_study**            | Exploratory Data Analysis (EDA) of credit card transactions to identify patterns and trends.       |
-| **Fashion\_Search\_Al\_Sai\_Tharun**       | Visual similarity search engine using image embeddings for fashion products.                       |
-| **Gesture\_Recognition\_DL\_Sai\_Tharun**  | Deep learning-based hand gesture recognition using CNN and video data.                             |
-| **Leadscoring\_casestudy**                 | Predictive model to score leads for conversion likelihood in a marketing campaign.                 |
-| **RSVP\_case\_study**                      | Data analysis and modeling case study focused on RSVP movie data for user engagement.              |
+| **Capstone - Credit Card Fraud Detection** | Reached 0.98 ROC-AUC on a held-out set of 56,961 transactions by training XGBoost on randomly oversampled fraud cases (team of four). |
+| **Credit-card-EDA-Case\_study**            | Analysed loan applicant data for default-risk patterns using pandas and Seaborn. |
+| **Fashion\_Search\_Al\_Sai\_Tharun**       | Built natural-language product search by storing text embeddings in ChromaDB, re-ranking results with a cross-encoder and answering with GPT-3.5. |
+| **Gesture\_Recognition\_DL\_Sai\_Tharun**  | Reached 85% validation accuracy across five gestures by training a CNN-LSTM with about 1.66 million parameters. |
+| **Leadscoring\_casestudy**                 | Reached about 73% precision and 76% recall by building a logistic regression model and tuning its cutoff to 0.41 (team of three). |
+| **RSVP\_case\_study**                      | Turned IMDB data into production recommendations using SQL queries with window functions. |
 
 ---
 
